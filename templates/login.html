@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Enter the Upside Down{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>🌀 PORTAL ACCESS 🌀</h2>
+        <p class="form-subtitle">Enter your credentials to access the Upside Down</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="username">👤 Username</label>
+                <input type="text" id="username" name="username" required 
+                       placeholder="Your identity in the Upside Down" 
+                       autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">🔑 Password</label>
+                <input type="password" id="password" name="password" required 
+                       placeholder="Your secret key"
+                       autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">🌌 Enter the Portal</button>
+        </form>
+
+        <div class="form-footer">
+            <p>New to the Upside Down?</p>
+            <a href="{{ url_for('register') }}" class="link">✨ Create a new portal</a>
+        </div>
+
+        <div class="security-note">
+            <p>🛡️ Protected by Eleven's firewall</p>
+            <p>🔐 All sessions are encrypted</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

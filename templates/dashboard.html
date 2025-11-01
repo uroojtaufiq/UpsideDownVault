@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - The Upside Down{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>🌀 WELCOME, {{ username|upper }} 🌀</h2>
+        <p>You are now in the Upside Down. Your actions are being monitored...</p>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">👋 Exit Portal (Logout)</a>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="vault-section">
+            <h3>🔐 ENCRYPT DATA</h3>
+            <p class="section-subtitle">Lock your secrets in the Upside Down</p>
+            <form method="POST" action="{{ url_for('dashboard') }}">
+                <input type="hidden" name="action" value="encrypt">
+                <div class="form-group">
+                    <label for="data">Enter data to encrypt:</label>
+                    <textarea id="data" name="data" rows="4" required 
+                              placeholder="Enter sensitive financial data..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">🔒 Encrypt Data</button>
+            </form>
+            
+            {% if encrypted_data %}
+            <div class="result-box success">
+                <p><strong>🔐 Encrypted Data:</strong></p>
+                <textarea readonly rows="4" class="result-output">{{ encrypted_data }}</textarea>
+                <p class="hint">⚡ Copy this encrypted string to decrypt it later</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="vault-section">
+            <h3>🔓 DECRYPT DATA</h3>
+            <p class="section-subtitle">Retrieve your secrets from the Upside Down</p>
+            <form method="POST" action="{{ url_for('dashboard') }}">
+                <input type="hidden" name="action" value="decrypt">
+                <div class="form-group">
+                    <label for="encrypted_data">Enter encrypted data:</label>
+                    <textarea id="encrypted_data" name="encrypted_data" rows="4" required 
+                              placeholder="Paste your encrypted string here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">🔓 Decrypt Data</button>
+            </form>
+            
+            {% if decrypted_data %}
+            <div class="result-box success">
+                <p><strong>🔓 Decrypted Data:</strong></p>
+                <textarea readonly rows="4" class="result-output">{{ decrypted_data }}</textarea>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="vault-section">
+            <h3>📄 SECURE FILE UPLOAD</h3>
+            <p class="section-subtitle">Upload .txt files through the portal</p>
+            <form method="POST" action="{{ url_for('dashboard') }}" enctype="multipart/form-data">
+                <input type="hidden" name="action" value="upload">
+                <div class="form-group">
+                    <label for="file">Select file to upload:</label>
+                    <input type="file" id="file" name="file" accept=".txt" required>
+                    <p class="file-hint">🚫 Only .txt files allowed through the portal!</p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">📤 Upload File</button>
+            </form>
+        </div>
+
+        <div class="vault-section info-section">
+            <h3>🛡️ SECURITY STATUS</h3>
+            <div class="security-info">
+                <p>✅ Session Active</p>
+                <p>✅ Encryption: Fernet (Symmetric)</p>
+                <p>✅ Password: Bcrypt Hashed</p>
+                <p>✅ All actions logged</p>
+                <p>✅ Input validation enabled</p>
+                <p>✅ Protected by Eleven's firewall</p>
+            </div>
+            <div class="warning-box">
+                <p>⚠️ The Mind Flayer is watching...</p>
+                <p>🌌 All your actions are recorded in the audit log</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to the Upside Down{% endblock %}
+
+{% block content %}
+<div class="home-content">
+    <div class="portal-box">
+        <h2>🌀 WELCOME TO THE VAULT 🌀</h2>
+        <p class="portal-text">A secure FinTech portal protected by encryption from the Upside Down.</p>
+        
+        <div class="feature-list">
+            <div class="feature">🔐 Military-Grade Encryption (Fernet)</div>
+            <div class="feature">🛡️ Bcrypt Password Hashing</div>
+            <div class="feature">⚡ Session Management</div>
+            <div class="feature">📝 Complete Audit Logging</div>
+            <div class="feature">🚫 Advanced Input Validation</div>
+            <div class="feature">💀 Protected by Eleven's Firewall</div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">🌌 Enter the Portal (Login)</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">✨ Create New Portal (Register)</a>
+        </div>
+
+        <div class="warning-box">
+            <p>⚠️ WARNING: Only those with strong passwords may pass!</p>
+            <p>The Demogorgon guards this realm...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
