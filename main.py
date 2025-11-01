@@ -9,9 +9,12 @@ import bcrypt
 from cryptography.fernet import Fernet
 import json
 
+# -------------------- Flask App --------------------
 app = Flask(__name__)
-app.secret_key = os.environ.get('SESSION_SECRET', os.urandom(24))
+# For testing purposes, use a fixed secret key locally
+app.secret_key = os.environ.get('SESSION_SECRET', 'my-super-secret-key')
 
+# -------------------- Config --------------------
 UPLOAD_FOLDER = 'uploads'
 ALLOWED_EXTENSIONS = {'txt'}
 USER_DATA_FILE = 'user_data.json'
@@ -25,6 +28,7 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
+# -------------------- Encryption --------------------
 def generate_encryption_key():
     key_file = 'fernet_key.key'
     if not os.path.exists(key_file):
@@ -37,6 +41,7 @@ def generate_encryption_key():
 FERNET_KEY = generate_encryption_key()
 cipher = Fernet(FERNET_KEY)
 
+# -------------------- User Handling --------------------
 def load_users():
     if os.path.exists(USER_DATA_FILE):
         with open(USER_DATA_FILE, 'r') as f:
@@ -50,6 +55,7 @@ def save_users(users):
 def log_action(username, action):
     logging.info(f"User: {username} | Action: {action}")
 
+# -------------------- Validation --------------------
 def validate_password_strength(password):
     if len(password) < 8:
         return False, "🔥 The Demogorgon detects weak passwords! Minimum 8 characters required."
@@ -59,7 +65,7 @@ def validate_password_strength(password):
         return False, "🔥 The Demogorgon demands lowercase letters in your password!"
     if not re.search(r'[0-9]', password):
         return False, "🔥 The Demogorgon demands numbers in your password!"
-    if not re.search(r'[!@#$%^&*(),.?":{}|<>]', password):
+    if not re.search(r'[!@#$%^&*(),.?\":{}|<>]', password):
         return False, "🔥 The Demogorgon demands special characters in your password!"
     return True, "Password strength approved by Eleven."
 
@@ -86,8 +92,11 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+# -------------------- Routes --------------------
 @app.route('/')
 def home():
+    if 'username' in session:
+        return redirect(url_for('dashboard'))
     return render_template('home.html')
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -210,7 +219,7 @@ def dashboard():
                     file = request.files['file']
                     if not file.filename or file.filename == '':
                         flash("⚡ No file selected for upload!", "error")
-                    elif file and file.filename and allowed_file(file.filename):
+                    elif file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
                         filepath = os.path.join(UPLOAD_FOLDER, filename)
                         file.save(filepath)
@@ -237,6 +246,7 @@ def logout():
     flash("👋 You have exited the Upside Down. Stay safe...", "success")
     return redirect(url_for('home'))
 
+# -------------------- Error Handlers --------------------
 @app.errorhandler(404)
 def not_found(e):
     return render_template('home.html'), 404
@@ -247,5 +257,7 @@ def internal_error(e):
     flash("💀 The Mind Flayer has corrupted the system!", "error")
     return redirect(url_for('home'))
 
+# --------------------
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    app.run(host='0.0.0.0', port=5000, debug=True)
